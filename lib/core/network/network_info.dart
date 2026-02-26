@@ -1,0 +1,16 @@
+import 'package:internet_connection_checker/internet_connection_checker.dart';
+
+/// Abstract interface for checking network connectivity.
+abstract class NetworkInfo {
+  Future<bool> get isConnected;
+}
+
+/// Implementation using InternetConnectionChecker package.
+class NetworkInfoImpl implements NetworkInfo {
+  final InternetConnectionChecker connectionChecker;
+
+  const NetworkInfoImpl(this.connectionChecker);
+
+  @override
+  Future<bool> get isConnected => connectionChecker.hasConnection;
+}
